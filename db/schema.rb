@@ -30,13 +30,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_19_154023) do
     t.bigint "book_id", null: false
     t.datetime "borrowed_at", null: false
     t.datetime "created_at", null: false
+    t.datetime "due_at"
     t.boolean "reminder_3_days_sent", default: false
     t.boolean "reminder_today_sent", default: false
     t.datetime "returned_at"
-    t.datetime "due_at"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["book_id"], name: "index_borrowings_on_book_id"
+    t.index ["user_id", "book_id"], name: "index_borrowings_on_user_and_book_active", unique: true, where: "(returned_at IS NULL)"
     t.index ["user_id"], name: "index_borrowings_on_user_id"
   end
 
