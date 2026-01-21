@@ -38,3 +38,48 @@ To handle high traffic and keep data safe, the borrowing process uses **Pessimis
 
 ```bash
 docker compose up
+```
+## 🚀 API Endpoints
+
+### 📚 Books
+Manage the library catalog.
+#### 1. **List all books**
+  `GET /api/v1/books`
+#### 2. **Get book details**
+  `GET /api/v1/books/:id`
+#### 3. **Remove a book**
+  `DELETE /api/v1/books/:id`
+#### 4. **Add a new book**
+  `POST /api/v1/books`
+**Payload:**
+```json
+{
+  "book": {
+    "author": "J.R.R. Tolkien",
+    "title": "The Fellowship of the Ring",
+    "serial_number": 123456
+  }
+}
+```
+### 🤝 Borrowing Endpoints
+
+#### 1. Borrow a Book
+Creates a new borrowing record and updates the book's status.
+* **URL:** `POST /api/v1/borrowings`
+* **Payload:**
+```json
+{
+  "book_id": 2,
+  "user_id": 1
+}
+```
+
+#### 2. Return a Book
+Creates a new borrowing record and updates the book's status.
+* **URL:** `POST /api/v1/borrowings/return_book`
+* **Payload:**
+```json
+{
+  "book_id": 1
+}
+```
