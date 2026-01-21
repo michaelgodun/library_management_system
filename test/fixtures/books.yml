@@ -1,11 +1,34 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+the_hobbit:
+  title: "The Hobbit"
+  author: "J.R.R. Tolkien"
+  serial_number: 100001
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+dune:
+  title: "Dune"
+  author: "Frank Herbert"
+  serial_number: 100002
+
+foundation:
+  title: "Foundation"
+  author: "Isaac Asimov"
+  serial_number: 100003
+
+the_witcher:
+  title: "Ostatnie życzenie"
+  author: "Andrzej Sapkowski"
+  serial_number: 100004
+
+neuromancer:
+  title: "Neuromancer"
+  author: "William Gibson"
+  serial_number: 100005
+
+brave_new_world:
+  title: "Brave New World"
+  author: "Aldous Huxley"
+  serial_number: 100006
+
+the_shining:
+  title: "The Shining"
+  author: "Stephen King"
+  serial_number: 100007

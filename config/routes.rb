@@ -1,10 +1,20 @@
-Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+require "sidekiq/web"
+require "sidekiq/cron/web"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+Rails.application.routes.draw do
+  mount Sidekiq::Web => "/sidekiq"
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Defines the root path route ("/")
   # root "posts#index"
+  namespace :api do
+    namespace :v1 do
+      resources :books, only: [:index, :show, :create, :destroy]
+      resources :borrowings, only: [:create] do
+        collection do
+          post :return_book
+        end
+      end
+    end
+  end
 end

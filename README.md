@@ -1,24 +1,40 @@
-# README
+## 🛠 Architectural & Design Decisions
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+### 1. Dynamic Status Management (No "Status" Column)
+A key decision was to **avoid** using a static `status` column in the `books` table. 
+Instead, the book's availability is calculated dynamically based on active borrowings. This ensures the data is always accurate and never out of sync.
 
-Things you may want to cover:
+### 2. Service Object Pattern & Clean Architecture
+I moved all core business logic into dedicated **Service Objects** to keep the code organized:
 
-* Ruby version
+* **Borrowing Logic:** Handled by `BorrowBookService` and `ReturnBookService`.
+* **Book Management:** Dedicated services for creating and deleting books.
 
-* System dependencies
+**Why?** This keeps controllers "thin". It makes the business logic easier to test and reuse.
 
-* Configuration
+### 3. Concurrency & Race Conditions
+To handle high traffic and keep data safe, the borrowing process uses **Pessimistic Locking**:
 
-* Database creation
+* The book record is locked using `.with_lock` during the transaction.
+* This prevents "double-borrowing," where two people might try to borrow the last copy of a book at the exact same millisecond.
 
-* Database initialization
+### 4. Background Processing (Automated Reminders)
+* **Sidekiq-cron:** Runs a background job every day at a scheduled time.
+* **Reminders:** The system finds books due soon and sends email reminders to users.
+* **Tracking:** I added `reminder_3_days_sent` and `reminder_today_sent` fields to the `borrowings` table to ensure users don't receive the same email twice.
 
-* How to run the test suite
+---
 
-* Services (job queues, cache servers, search engines, etc.)
+## 💡 Future Improvements
 
-* Deployment instructions
+1.  **Authentication:** Adding JWT (JSON Web Tokens) to secure the API and identify users.
+2.  **Caching:** Using **low-level caching** to speed up access for frequently viewed books.
+3.  **Rate Limiting:** Adding a tool like `rack-attack` to protect the API from too many automated requests.
+4.  **Soft Deletes:** Switching to "soft deletes" so that borrowing history is saved even if a book is removed from the catalog.
 
-* ...
+---
+
+## 🚦 How to Start
+
+```bash
+docker compose up

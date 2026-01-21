@@ -1,11 +1,19 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+john_doe:
+  full_name: "John Doe"
+  email: "john@example.com"
+  card_number: 100001
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+jane_smith:
+  full_name: "Jane Smith"
+  email: "jane@example.com"
+  card_number: 100002
+
+alice_walker:
+  full_name: "Alice Walker"
+  email: "alice.walker@example.com"
+  card_number: 100003
+
+bob_miller:
+  full_name: "Bob Miller"
+  email: "bob.miller@testmail.org"
+  card_number: 100004

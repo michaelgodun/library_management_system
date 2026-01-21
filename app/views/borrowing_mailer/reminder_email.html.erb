@@ -1,0 +1,16 @@
+Hello <%= @user.full_name %>,
+
+<% if @type == "last day reminder" %>
+  FINAL REMINDER: Your book is due TODAY.
+<% else %>
+  Reminder: You have 3 days left to return your book.
+<% end %>
+
+Book: <%= @book.title %>
+Author: <%= @book.author %>
+Due Date: <%= @borrowing.due_at.strftime("%Y-%m-%d") %>
+
+Please return the book to the library as soon as possible.
+
+Best regards,
+Your Library Team
